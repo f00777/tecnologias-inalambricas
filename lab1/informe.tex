@@ -1,0 +1,231 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+
+\begin{document}
+
+\title{Laboratorio 1: Sniffing de WiFi}
+
+\author{\IEEEauthorblockN{Felipe Maturana, Alexis Mendoza}
+\IEEEauthorblockA{Escuela de Informática y Telecomunicaciones\\
+Universidad Diego Portales\\
+felipe.maturana1@mail.udp.cl, alexis.mendoza@mail.udp.cl}}
+
+\maketitle
+
+\begin{abstract}
+En este informe se presenta la experiencia de sniffing de WiFi realizada en un departamento residencial. Se configuró un Access Point (AP) mediante el mobile hotspot de un celular y se capturó tráfico inalámbrico con una tarjeta de red USB LB-LINK operando en modo monitor. Se midió la potencia de señal en cuatro ubicaciones distintas y se generó un mapa de calor que muestra la distribución de cobertura. Los resultados evidencian cómo la distancia y las paredes afectan la potencia recibida.
+\end{abstract}
+
+\begin{IEEEkeywords}
+WiFi, IEEE~802.11, sniffing, potencia de señal, mapa de calor, Kismet, airodump-ng.
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+IEEE~802.11 es el estándar que define los protocolos de comunicación para redes de área local inalámbricas (WLAN), comúnmente conocidas como WiFi \cite{ieee80211}. Este estándar opera principalmente en las bandas de frecuencia de 2.4~GHz y 5~GHz, bandas ISM que no requieren licencia para su uso.
+
+
+El objetivo de esta experiencia es familiarizarse con la tecnología WiFi a nivel práctico, identificando fenómenos de propagación inalámbrica mediante la captura y análisis de señales en distintos puntos de un departamento.
+
+\section{Desarrollo}
+
+\subsection{Equipamiento Utilizado}
+
+Para la realización del experimento se utilizó el siguiente equipamiento:
+
+\begin{itemize}
+    \item \textbf{Access Point:} Celular con función mobile hotspot, generando la red WiFi ``felipe'' (ESSID) con seguridad WPA2, operando en canal~1 a 2.4~GHz.
+    \item \textbf{Adaptador de red USB:} Tarjeta de red inalámbrica marca LB-LINK, dual band 2.4~GHz/5~GHz, 600~Mbps, configurada en modo monitor (Fig.~\ref{fig:adaptador}).
+    \item \textbf{Software:} airodump-ng para la captura de paquetes.
+    \item \textbf{PC:} Notebook Asus Aspire 5 con PopOS.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\columnwidth]{img/adaptador usb 2.4GHz 600Mbps .png}
+    \caption{Adaptador USB WiFi LB-LINK 2.4~GHz/5~GHz 600~Mbps utilizado en modo monitor.}
+    \label{fig:adaptador}
+\end{figure}
+
+\subsection{Configuración del Entorno}
+
+El AP (celular) se ubicó en la zona de la mesa, en la parte superior izquierda del departamento. Se definieron cuatro puntos de medición distribuidos en distintas habitaciones:
+
+\begin{itemize}
+    \item \textbf{Zona~1 (Mesa):} Junto al AP, distancia mínima. Línea de visión directa.
+    \item \textbf{Zona~2 (Oficina):} Al otro lado del departamento, separado por pasillo y paredes.
+    \item \textbf{Zona~3 (Pieza):} Piso inferior del lado izquierdo, separado por una pared.
+    \item \textbf{Zona~4 (Pasillo):} Zona central del departamento, entre las columnas de habitaciones.
+\end{itemize}
+
+\subsection{Procedimiento de Captura}
+
+Para la captura de datos se utilizó únicamente \texttt{airodump-ng} evaluando la recepción en distintos puntos de la casa. El proceso real para la captura de datos en Linux fue el siguiente, configurando así la interfaz en modo monitor antes de ejecutarse:
+
+\begin{verbatim}
+sudo airmon-ng check kill
+sudo ip link set wlxc8fe0fd132ee down
+sudo iw dev wlxc8fe0fd132ee set type monitor
+sudo ip link set wlxc8fe0fd132ee up
+sudo airodump-ng wlxc8fe0fd132ee -w captura
+\end{verbatim}
+
+Estos comandos garantizan la desactivación de procesos que interfieran, configuran explícitamente el modo monitor en la interfaz correspondiente y comienzan el registro de paquetes. La verificación se realizó con la salida de \texttt{iwconfig} (Fig.~\ref{fig:iwconfig}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{img/iwconfig.png}
+    \caption{Verificación de modo monitor con iwconfig.}
+    \label{fig:iwconfig}
+\end{figure}
+
+Al obtener los datos en terreno con airodump-ng (Fig.~\ref{fig:airodump}), es posible leer distintos parámetros de las redes en el aire. De manera sencilla y concreta, lo que se muestra es:
+\begin{itemize}
+    \item \textbf{BSSID:} La dirección MAC única (su identificador físico) del aparato que está emitiendo el WiFi.
+    \item \textbf{PWR:} La potencia de la señal recibida. Mientras el valor esté más cerca a $0$, más fuerte y estable llega el WiFi.
+    \item \textbf{Beacons:} Mensajes repetitivos que lanza el router al aire para avisar que la red existe.
+    \item \textbf{\#Data:} Número de paquetes de datos de navegación real que pasaron por el aire y se capturaron.
+    \item \textbf{CH:} El canal específico de frecuencia de radio que ocupa la transmisión para no chocar con otras.
+    \item \textbf{ENC/AUTH:} Los protocolos de clave y seguridad que pide la red (por ejemplo, WPA2).
+    \item \textbf{ESSID:} El nombre público de la red, tal como se ve en el celular para conectarse.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/airodump-ng.png}
+    \caption{Captura de tráfico inálambrico utilizando airodump-ng.}
+    \label{fig:airodump}
+\end{figure}
+
+\subsection{Resultados}
+
+La Tabla~\ref{tab:promedios_mesa} muestra los promedios de potencia capturados en la posición de la mesa (Zona~1), donde el adaptador estaba muy cerca del AP.
+
+\begin{table}[H]
+    \centering
+    \caption{Promedios de Potencia -- Mesa (Zona~1)}
+    \label{tab:promedios_mesa}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{ESSID} & \textbf{Potencia Promedio (dBm)} \\
+        \hline
+        Catuuu & $-82.00$ \\
+        felipe & $-22.41$ \\
+        movistar\_104 & $-63.24$ \\
+        Ratitas & $-79.47$ \\
+        (vacío) & $-69.34$ \\
+        \hline
+        \textbf{Total} & $\mathbf{-62.69}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:promedios_pasillo} presenta los promedios en el pasillo (Zona~4), donde la señal de ``felipe'' se atenúa considerablemente.
+
+\begin{table}[H]
+    \centering
+    \caption{Promedios de Potencia -- Pasillo (Zona~4)}
+    \label{tab:promedios_pasillo}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{ESSID} & \textbf{Potencia Promedio (dBm)} \\
+        \hline
+        felipe & $-69.00$ \\
+        Ratitas & $-67.67$ \\
+        (vacío) & $-68.85$ \\
+        \hline
+        \textbf{Total} & $\mathbf{-68.82}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:promedios_oficina} muestra las mediciones en la oficina (Zona~2), capturadas con airodump-ng.
+
+\begin{table}[H]
+    \centering
+    \caption{Promedios de Potencia -- Oficina (Zona~2)}
+    \label{tab:promedios_oficina}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{ESSID} & \textbf{Potencia Promedio (dBm)} \\
+        \hline
+        felipe & $-67.84$ \\
+        movistar\_104 & $-75.00$ \\
+        Nuestra\_Red\_3 & $-75.00$ \\
+        Ratitas & $-76.45$ \\
+        (vacío) & $-73.90$ \\
+        \hline
+        \textbf{Total} & $\mathbf{-69.49}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:promedios_rooms} muestra los promedios de la captura general moviéndose por las habitaciones.
+
+\begin{table}[H]
+    \centering
+    \caption{Promedios de Potencia -- Recorrido General}
+    \label{tab:promedios_rooms}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{ESSID} & \textbf{Potencia Promedio (dBm)} \\
+        \hline
+        felipe & $-62.56$ \\
+        movistar\_104 & $-59.59$ \\
+        Ratitas & $-73.80$ \\
+        (vacío) & $-50.20$ \\
+        \hline
+        \textbf{Total} & $\mathbf{-55.51}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Mapa de Calor}
+
+Con los promedios obtenidos de la red ``felipe'' en cada punto de medición, se generó un mapa de calor (Fig.~\ref{fig:heatmap}) utilizando un script en Python con las librerías NumPy, SciPy y Matplotlib. El modelo de propagación considera la atenuación por distancia (modelo log-distance) y la pérdida adicional por cada pared atravesada entre el AP y el punto de medición.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{img/mapa_calor_wifi.png}
+    \caption{Mapa de calor de cobertura WiFi de la red ``felipe'' en el departamento.}
+    \label{fig:heatmap}
+\end{figure}
+
+El mapa muestra una degradación gradual de la señal desde la posición del AP (esquina superior izquierda, $\approx -22$~dBm) hacia las zonas más alejadas como la loggia y la pieza ($\approx -69$~dBm). Se observa claramente cómo las paredes internas generan caídas abruptas en la potencia.
+
+\section{Conclusiones}
+
+A partir de los resultados obtenidos, se responden las preguntas planteadas:
+
+\textbf{1) Fenómenos que ocurren en las variaciones de potencia recibida:}
+
+Basado en lo medido, se nota que la señal pierde potencia principalmente por dos cosas: la distancia (mientras más lejos del Access Point, más débil llega la señal) y los obstáculos físicos, ya que se comprueba que cada vez que la señal cruza una pared, baja muchísimo su intensidad.
+
+\textbf{2) Implicaciones de tener más o menos potencia hacia el AP:}
+
+Tener buena señal significa que la conexión es más rápida y estable. En cambio, si la potencia es muy baja, la transmisión de datos se vuelve mucho más lenta y la red se puede llegar a caer o tener mucho lag.
+
+Con este laboratorio se pudo ver en la práctica cómo se comporta realmente el WiFi en el departamento. El mapa de calor dejó claro cómo la distribución de las piezas y las paredes matan la señal, y por qué es tan importante pensar bien dónde colocar el router.
+
+\begin{thebibliography}{9}
+
+\bibitem{ieee80211}
+Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications, IEEE Std. 802.11, 2020.
+
+\bibitem{gast2005}
+M. Gast, \textit{802.11 Wireless Networks: The Definitive Guide}, 2nd ed. Sebastopol, CA: O'Reilly Media, 2005.
+
+\bibitem{rappaport}
+T. S. Rappaport, \textit{Wireless Communications: Principles and Practice}, 2nd ed. Upper Saddle River, NJ: Prentice Hall, 2002.
+
+\end{thebibliography}
+
+\end{document}

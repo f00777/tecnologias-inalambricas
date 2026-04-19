@@ -1,0 +1,9 @@
+
+BSSID, First time seen, Last time seen, channel, Speed, Privacy, Cipher, Authentication, Power, # beacons, # IV, LAN IP, ID-length, ESSID, Key
+80:3F:5D:E6:50:A7, 2026-04-17 19:09:32, 2026-04-17 19:09:32,  8, 130, WPA2, CCMP, PSK, -72,        1,        0,   0.  0.  0.  0,   7, Ratitas, 
+86:6F:0E:77:6D:38, 2026-04-17 19:09:40, 2026-04-17 19:11:57,  1, 130, WPA2, CCMP, PSK, -64,       91,        0,   0.  0.  0.  0,   6, felipe, 
+
+Station MAC, First time seen, Last time seen, Power, # packets, BSSID, Probed ESSIDs
+D4:E2:2F:7E:9F:E5, 2026-04-17 19:09:56, 2026-04-17 19:12:58, -73,       13, (not associated) ,Isi123
+A2:8C:5E:92:66:0D, 2026-04-17 19:10:25, 2026-04-17 19:10:25, -81,        1, (not associated) ,
+

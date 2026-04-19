@@ -1,0 +1,10 @@
+
+BSSID, First time seen, Last time seen, channel, Speed, Privacy, Cipher, Authentication, Power, # beacons, # IV, LAN IP, ID-length, ESSID, Key
+14:94:48:10:48:9C, 2026-04-17 19:34:12, 2026-04-17 19:42:51,  6, 130, WPA2, CCMP TKIP, PSK, -57,       65,        0,   0.  0.  0.  0,  15, movistar_10489C, 
+80:3F:5D:E6:22:3F, 2026-04-17 19:34:12, 2026-04-17 19:42:45,  8, 130, WPA2, CCMP, PSK, -67,       31,        0,   0.  0.  0.  0,   7, Ratitas, 
+86:6F:0E:77:6D:38, 2026-04-17 19:42:20, 2026-04-17 19:42:20,  1, 130, WPA2, CCMP, PSK, -72,        0,        0,   0.  0.  0.  0,   6, felipe, 
+
+Station MAC, First time seen, Last time seen, Power, # packets, BSSID, Probed ESSIDs
+D4:E2:2F:7E:9F:E5, 2026-04-17 19:34:22, 2026-04-17 19:42:51, -65,      175, (not associated) ,Isi123
+68:3A:48:84:4E:10, 2026-04-17 19:38:17, 2026-04-17 19:40:39, -77,        2, (not associated) ,PVasquez
+

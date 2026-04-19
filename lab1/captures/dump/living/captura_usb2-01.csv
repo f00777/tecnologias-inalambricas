@@ -1,0 +1,10 @@
+
+BSSID, First time seen, Last time seen, channel, Speed, Privacy, Cipher, Authentication, Power, # beacons, # IV, LAN IP, ID-length, ESSID, Key
+86:6F:0E:77:6D:38, 2026-04-17 19:01:27, 2026-04-17 19:02:30,  1, 130, WPA2, CCMP, PSK, -17,       30,        0,   0.  0.  0.  0,   6, felipe, 
+
+Station MAC, First time seen, Last time seen, Power, # packets, BSSID, Probed ESSIDs
+68:3A:48:84:4E:10, 2026-04-17 19:01:54, 2026-04-17 19:02:23, -71,        2, (not associated) ,PVasquez
+D4:E2:2F:7E:9F:E5, 2026-04-17 19:02:01, 2026-04-17 19:02:28, -55,       18, (not associated) ,Isi123
+D2:02:B6:19:EF:41, 2026-04-17 19:02:18, 2026-04-17 19:02:18, -75,        1, (not associated) ,
+32:DD:5E:5B:FD:DF, 2026-04-17 19:02:23, 2026-04-17 19:02:23, -75,        1, (not associated) ,
+
