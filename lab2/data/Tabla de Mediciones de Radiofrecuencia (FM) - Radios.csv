@@ -1,0 +1,7 @@
+Frecuencia,F1 (MHz),F2 (MHz),F3 (MHz),F4 (MHz),F5 (MHz),F6 (MHz),F7 (MHz),F8 (MHz)
+Frecuencia,88.1,88.5,102.5,93.3,100.9,99.3,94.1,104.9
+Nombre emisora,Radio imagina,Radio Concierto,Radio Universida de Chile,Radio Cooperativa,Radio Play FM,Radio Carolina,Radio Rock and Pop,Radio Amor
+Potencia dBm,-90.1,-86.1,-72.7,-86,-90,-88.2,-84,-84.6
+dBuV,,,,,,,,
+BW (Hz),197778,176111,167222,173333,166666,165000,173888,180000
+SNR (dB),,,,,,,,

@@ -1,0 +1,231 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{float}
+\usepackage[letterpaper, top=19mm, bottom=25.4mm, left=17.3mm, right=17.3mm, columnsep=4.22mm]{geometry}
+
+% Configuración para que las figuras usen "Fig." en lugar de "Figura"
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}}
+
+\begin{document}
+
+\title{Laboratorio 02 - Uso del Analizador de Espectros}
+
+\author{\IEEEauthorblockN{Felipe Maturana, Alexis Mendoza}
+\IEEEauthorblockA{Escuela de Informática y Telecomunicaciones\\
+Universidad Diego Portales, Chile\\
+felipe.maturana1 @mail.udp.cl, alexis.mendoza @mail.udp.cl}}
+
+\maketitle
+
+\begin{abstract}
+La presente documentación detalla la experiencia práctica en el uso del analizador de espectros Rohde \& Schwarz FSH4 para la caracterización de señales de radio FM y televisión en las bandas VHF y UHF. Se midieron parámetros fundamentales como la frecuencia central, potencia máxima, ancho de banda y relación señal a ruido (SNR) de diversas emisoras FM, obteniendo anchos de banda experimentales cercanos a los 180~kHz teóricos. Asimismo, se analizó el espectro de la televisión digital terrestre (ISDB-Tb) a 533~MHz, contrastándolo con la ausencia de señal analógica a 213~MHz, lo que confirma el proceso de digitalización televisiva en Chile. Los resultados permiten validar el uso de herramientas de medición de frecuencia para el análisis técnico de sistemas de comunicación inalámbrica.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Analizador de espectros, radio FM, televisión digital, ISDB-Tb, ancho de banda, SNR, VHF, UHF.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El análisis de señales de radio y televisión mediante el uso de un analizador de espectros permite el estudio de magnitudes eléctricas en el dominio de la frecuencia. A diferencia de un osciloscopio, que muestra cómo cambia la señal en el tiempo, el analizador muestra cuánta potencia tiene la señal en cada frecuencia.
+
+Existen conceptos clave para entender esto. El rango de operación es el grupo de frecuencias que el equipo puede medir. La resolución es la capacidad de distinguir dos señales que están muy pegadas. El ancho de banda (BW) es el espacio que ocupa una señal en el espectro. El ruido son señales no deseadas que molestan a la información y el SNR es la relación entre la fuerza de la señal y la fuerza del ruido. La potencia se mide en dBm. Para configurar el equipo se usa la frecuencia central y el Span, que es el ancho de lo que se muestra en la pantalla.
+
+Sobre la radio y la televisión, estas señales se ubican en las bandas VHF (Very High Frequency) y UHF (Ultra High Frequency). La radio FM usa un ancho de banda de 180~kHz y se encuentra en la banda VHF. La televisión digital usa un ancho de banda de 6~MHz. La diferencia entre la televisión analógica y la digital es que la digital aguanta mejor las interferencias y los rebotes de la señal, por lo que la imagen se ve mejor o simplemente no se ve si la señal es muy débil.
+
+En esta experiencia se busca aprender a usar los mandos del analizador de espectros. Se van a identificar señales de radio FM y de televisión para medir su frecuencia, su potencia máxima y su ancho de banda. También se revisará cómo funcionan los canales de televisión en Chile y cómo pasan de analógico a digital.
+
+\section{Procedimiento}
+% Descripción de la actividad, equipamiento y procedimiento.
+
+\subsection{Equipamiento Utilizado}
+Para llevar a cabo las mediciones, se ocuparon los siguientes equipos en el laboratorio:
+
+\begin{itemize}
+    \item \textbf{Analizador de espectros:} Se utilizó el modelo Rohde \& Schwarz FSH4. Este equipo portátil sirve para medir señales de radiofrecuencia en terreno. Su rango de frecuencia de operación va desde los 9~kHz hasta los 3.6~GHz. Además, tiene una pantalla a color para visualizar el espectro y cuenta con botones para ajustar rápidamente parámetros como la frecuencia central, el span y el nivel de referencia. El equipo se muestra en la Fig.~\ref{fig:analizador}.
+
+    \item \textbf{Antena:} Se usó la antena omnidireccional modelo PE51RD1031 de la marca Pasternack. Esta es una antena tipo ``rubber duck'' que se conecta directamente al analizador a través de un conector SMA macho. Puede trabajar en un rango de frecuencias muy amplio, desde 615~MHz hasta 4200~MHz (4.2~GHz), lo que sirve para captar tanto la banda de TV como otras señales de telecomunicaciones. Su ganancia varía entre 3 y 4.5~dBi dependiendo de la banda. La antena se observa en la Fig.~\ref{fig:antena}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{img/R&S FSH4.jpg}
+    \caption{Analizador de espectro Rohde \& Schwarz FSH4.}
+    \label{fig:analizador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\columnwidth]{img/antena_PE51RD1031.png}
+    \caption{Antena omnidireccional Pasternack PE51RD1031.}
+    \label{fig:antena}
+\end{figure}
+
+\subsection{Procedimiento Experimental}
+El desarrollo práctico se dividió en dos etapas: el análisis de emisoras de radio FM y el estudio de señales de televisión analógica y digital.
+
+\subsubsection{Análisis de Radio FM}
+En esta fase se configuró el analizador de espectros para capturar de forma óptima las señales de frecuencia modulada. El \textit{span} se ajustó en 350~kHz; este parámetro define el rango de frecuencias que se visualiza horizontalmente en la pantalla del equipo. Para la visualización vertical, se fijó el nivel de referencia en -106~dBm, el cual determina el valor de potencia de la línea superior de la cuadrícula, desplazando la señal en el eje Y. La escala se estableció en 10~dB por división. Los parámetros se resumen en la Tabla~\ref{tab:config_fm}.
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.3}
+\caption{CONFIGURACIÓN PARA ANÁLISIS DE RADIO FM}
+\label{tab:config_fm}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+Frecuencia Central & Variable (88.1 -- 104.9 MHz) \\
+\hline
+Span & 350 kHz \\
+\hline
+Nivel de Referencia & -106 dBm \\
+\hline
+Escala Vertical & 10 dB/div \\
+\hline
+\end{tabular}
+\end{table}
+
+Se sintonizaron secuencialmente las frecuencias centrales de las emisoras: 88.1, 88.5, 102.5, 93.3, 100.9, 99.3, 94.1 y 104.9~MHz. Para cada una, se utilizaron los marcadores (\textit{Markers}) del equipo para identificar el pico máximo de potencia y los límites laterales donde el espectro descendía significativamente. Con estos puntos se calculó el ancho de banda (BW) experimental para contrastarlo con el valor teórico de 180~kHz. Finalmente, se tabularon la frecuencia, nombre de la emisora, potencia (en dBm y dB$\mu$V), BW y SNR.
+
+\subsubsection{Análisis de Televisión (VHF/UHF)}
+Para el estudio de televisión, se analizó el Canal 13 en sus dos formatos de transmisión: digital (533~MHz, banda UHF) y analógico (213~MHz, banda VHF). La configuración del equipo se mantuvo respecto a la etapa anterior, a excepción del \textit{span}, el cual se incrementó a 25~MHz para abarcar el espectro completo del canal de TV. Esta configuración se detalla en la Tabla~\ref{tab:config_tv}.
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.3}
+\caption{CONFIGURACIÓN PARA ANÁLISIS DE TELEVISIÓN}
+\label{tab:config_tv}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+Frecuencia Central & 213 MHz / 533 MHz \\
+\hline
+Span & 25 MHz \\
+\hline
+Nivel de Referencia & -106 dBm \\
+\hline
+Escala Vertical & 10 dB/div \\
+\hline
+\end{tabular}
+\end{table}
+
+Se repitió el proceso de medición de potencia máxima y determinación de ancho de banda mediante marcadores, registrando los datos comparativos entre la señal analógica y la digital.
+
+\section{Resultados y Análisis}
+En esta sección se presentan los datos recolectados durante la experiencia práctica, centrada en la medición de señales de radio FM y televisión (analógica y digital). A partir de la potencia medida en dBm, se calculó la potencia en dB$\mu$V utilizando la relación $P_{\text{dB}\mu\text{V}} = P_{\text{dBm}} + 107$ (para un sistema de $50~\Omega$). Asimismo, se determinó la relación señal a ruido (SNR) considerando el nivel de referencia de -106~dBm como el piso de ruido base observado.
+
+\subsection{Análisis de Emisoras de Radio FM}
+Se analizaron ocho emisoras de la banda FM. En la Tabla~\ref{tab:resultados_fm} se detallan los valores de frecuencia, potencia, ancho de banda (BW) experimental y SNR.
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.3}
+\caption{MEDICIONES DE EMISORAS DE RADIO FM}
+\label{tab:resultados_fm}
+\centering
+\begin{tabular}{|c|l|c|c|c|c|}
+\hline
+\textbf{Freq.} & \textbf{Emisora} & \textbf{Pot.} & \textbf{Pot.} & \textbf{BW} & \textbf{SNR} \\
+\textbf{[MHz]} & & \textbf{[dBm]} & \textbf{[dB$\mu$V]} & \textbf{[kHz]} & \textbf{[dB]} \\
+\hline
+88.1 & Radio Imagina & -90.1 & 16.9 & 197.8 & 15.9 \\
+\hline
+88.5 & Radio Concierto & -86.1 & 20.9 & 176.1 & 19.9 \\
+\hline
+93.3 & Radio Cooperativa & -86.0 & 21.0 & 173.3 & 20.0 \\
+\hline
+94.1 & Radio Rock \& Pop & -84.0 & 23.0 & 173.9 & 22.0 \\
+\hline
+99.3 & Radio Carolina & -88.2 & 18.8 & 165.0 & 17.8 \\
+\hline
+100.9 & Radio Play FM & -90.0 & 17.0 & 166.7 & 16.0 \\
+\hline
+102.5 & Radio U. de Chile & -72.7 & 34.3 & 167.2 & 33.3 \\
+\hline
+104.9 & Radio Amor & -84.6 & 22.4 & 180.0 & 21.4 \\
+\hline
+\end{tabular}
+\end{table}
+
+Los resultados muestran que todas las emisoras cumplen con un ancho de banda cercano a los 180~kHz teóricos. La estación con mayor potencia recibida fue Radio Universidad de Chile (102.5~MHz) con -72.7~dBm, lo que se traduce en la mejor relación señal a ruido obtenida (33.3~dB). En las Fig.~\ref{fig:fm_88_1} y Fig.~\ref{fig:fm_102_5} se pueden apreciar las capturas de pantalla del analizador para una señal débil y la señal más fuerte, respectivamente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{img/88.1.jpg}
+    \caption{Espectro de Radio Imagina (88.1 MHz).}
+    \label{fig:fm_88_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{img/102.5.jpg}
+    \caption{Espectro de Radio Universidad de Chile (102.5 MHz).}
+    \label{fig:fm_102_5}
+\end{figure}
+
+\subsection{Análisis de Señales de Televisión}
+Se analizaron las señales correspondientes al Canal 13 en sus formatos digital (UHF) y analógico (VHF). Los datos obtenidos se presentan en la Tabla~\ref{tab:resultados_tv}.
+
+\begin{table}[H]
+\renewcommand{\arraystretch}{1.3}
+\caption{MEDICIONES DE SEÑALES DE TELEVISIÓN}
+\label{tab:resultados_tv}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Canal} & \textbf{Freq.} & \textbf{Pot.} & \textbf{Pot.} & \textbf{BW} & \textbf{SNR} \\
+ & \textbf{[MHz]} & \textbf{[dBm]} & \textbf{[dB$\mu$V]} & \textbf{[MHz]} & \textbf{[dB]} \\
+\hline
+24 UHF (D) & 533 & -80.1 & 26.9 & 6.43 & 25.9 \\
+\hline
+13 VHF (A) & 213 & -- & -- & -- & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+La señal de televisión digital terrestre (ISDB-Tb) se caracteriza por un espectro que presenta una figura distintiva de ``cabeza y hombros''; esto es, un bloque central de potencia máxima flanqueado por dos bloques de menor nivel en sus costados. El ancho de banda medido de 6.43~MHz es consistente con la canalización de 6~MHz. Esta forma se aprecia claramente en la Fig.~\ref{fig:tv_533}.
+
+Por otro lado, al sintonizar la frecuencia de 213~MHz (correspondiente al antiguo Canal 13 analógico), no se detectó ninguna señal de información, registrándose únicamente el piso de ruido del sistema. Esto es consistente con la realidad tecnológica de Chile, donde el proceso de ``apagón analógico'' concluyó oficialmente el 8 de abril de 2024 en la Región Metropolitana, marcando el cese definitivo de las transmisiones analógicas para dar paso exclusivo a la televisión digital. La captura del ruido en dicha frecuencia se observa en la Fig.~\ref{fig:tv_213}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{img/533.jpg}
+    \caption{Espectro de señal de televisión digital (533 MHz).}
+    \label{fig:tv_533}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{img/213.jpg}
+    \caption{Captura de piso de ruido en frecuencia de televisión analógica (213 MHz).}
+    \label{fig:tv_213}
+\end{figure}
+
+\section{Conclusiones}
+Se comprobó el funcionamiento del analizador de espectros para la identificación de señales en las bandas VHF y UHF. En la banda FM, se midieron anchos de banda experimentales entre 165~kHz y 197.8~kHz, valores cercanos a los 180~kHz teóricos, con un SNR máximo de 33.3~dB para la frecuencia 102.5~MHz. Respecto a la televisión, se validó cualitativamente la forma de espectro ISDB-Tb en la señal digital de 533~MHz con un ancho de banda de 6.43~MHz, mientras que en la frecuencia de 213~MHz se registró solo el piso de ruido, evidenciando el cese de las transmisiones analógicas en el área de estudio.
+
+\begin{thebibliography}{9}
+
+\bibitem{rs_fsh}
+Rohde \& Schwarz, ``R\&S®FSH Handheld Spectrum Analyzer - Product Brochure'', Version 19.00, 2018.
+
+\bibitem{pasternack}
+Pasternack Enterprises, ``4.5 dBi MultiBand Rubber Duck Portable Antenna 615-4200 MHz SMA Connector PE51RD1031 Technical Data Sheet'', Rev 1.0, 2020.
+
+\bibitem{sklar}
+B. Sklar, ``Digital Communications: Fundamentals and Applications'', 2nd ed., Prentice Hall, 2001.
+
+\bibitem{isdbt}
+ARIB, ``Transmission System for Digital Terrestrial Television Broadcasting'', Standard ARIB STD-B31, Version 2.2, 2001.
+
+\end{thebibliography}
+
+\end{document}
